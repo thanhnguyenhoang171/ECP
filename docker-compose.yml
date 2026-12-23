@@ -7,7 +7,7 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:
-      - "${API_PORT:-9091}:9090"
+      - "${BIND_IP:-172.17.0.1}:${API_PORT:-9091}:9090"
     env_file:
       - .env
     environment:
@@ -62,7 +62,7 @@ services:
     container_name: ${ADMIN_CONTAINER_NAME:-ecp_admin}
     restart: always
     ports:
-      - "${ADMIN_PORT:-8081}:80"
+      - "${BIND_IP:-172.17.0.1}:${ADMIN_PORT:-8081}:80"
     env_file:
       - .env
     environment:
@@ -84,7 +84,7 @@ services:
     container_name: ${STOREFRONT_CONTAINER_NAME:-ecp_storefront}
     restart: always
     ports:
-      - "${STOREFRONT_PORT:-3000}:3000"
+      - "${BIND_IP:-172.17.0.1}:${STOREFRONT_PORT:-3000}:3000"
     env_file:
       - .env
     environment:
